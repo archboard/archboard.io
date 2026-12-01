@@ -48,7 +48,7 @@ const roles = [
           <p class="grow text-base/relaxed text-gray-400">{role.body}</p>
           <div class="flex flex-wrap gap-x-6">
             {role.links.map((link) => (
-              <a href={href(link.href)} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-primary-500 no-underline hover:text-amber-400">{link.label} →</a>
+              <a href={href(link.href)} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-primary-500 no-underline hover:text-amber-400">{link.label}</a>
             ))}
           </div>
         </article>

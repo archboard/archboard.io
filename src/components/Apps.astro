@@ -12,7 +12,7 @@ import { apps, links, href } from '../data/apps'
       <h2 id="apps-title" class="headline max-w-[13ch] text-[clamp(48px,7vw,112px)]">Built in the open. Used in real schools.</h2>
       <p class="max-w-[44ch] text-xl/relaxed text-gray-300">PowerSchool is a first-class citizen. ClassLink support coming soon.</p>
     </div>
-    <a href={href(links.github)} class="inline-flex min-h-11 items-center text-[17px] font-semibold text-primary-500 no-underline hover:text-amber-400">Source code →</a>
+    <a href={href(links.github)} class="inline-flex min-h-11 items-center text-[17px] font-semibold text-primary-500 no-underline hover:text-amber-400">Source code</a>
   </div>
 
   <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
@@ -34,8 +34,8 @@ import { apps, links, href } from '../data/apps'
               {app.tags.map((tag) => <span class="rounded-full border border-gray-700 px-2.5 py-1">{tag}</span>)}
             </div>
             <div class="mt-2 flex flex-wrap gap-x-6" style={`color:${app.accent}`}>
-              {app.demo && <a href={app.demo} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-inherit no-underline hover:underline">Try the demo →</a>}
-              <a href={href(app.url)} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-inherit no-underline hover:underline">Learn more →</a>
+              {app.demo && <a href={app.demo} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-inherit no-underline hover:underline">Try the demo</a>}
+              <a href={href(app.url)} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-inherit no-underline hover:underline">Learn more</a>
             </div>
           </div>
         </article>
