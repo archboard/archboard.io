@@ -1,7 +1,7 @@
 ---
 import Container from './Container.astro'
 import GrainGlow from './GrainGlow.astro'
-import { flagship, links } from '../data/apps'
+import { flagship, links, href } from '../data/apps'
 ---
 
 <section aria-labelledby="cta-title" class="px-4 pt-20 pb-4">
@@ -20,7 +20,7 @@ import { flagship, links } from '../data/apps'
       </h2>
       <div class="flex flex-wrap gap-3">
         <a href={flagship.demo} class="btn min-h-14 bg-black px-6.5 text-[17px] text-white hover:bg-gray-900">Try the demo</a>
-        <a href="#contribute" class="btn min-h-14 border-2 border-black px-6.5 text-[17px] text-black hover:bg-black/10">Share an idea</a>
+        <a href={href(links.signup)} class="btn min-h-14 border-2 border-black px-6.5 text-[17px] text-black hover:bg-black/10">Start hosting</a>
         <a href={links.email.startsWith('[') ? '#' : `mailto:${links.email}`} class="btn min-h-14 border-2 border-black px-6.5 text-[17px] text-black hover:bg-black/10">Say hi: {links.email}</a>
       </div>
     </Container>
