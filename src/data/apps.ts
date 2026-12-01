@@ -51,7 +51,8 @@ export const apps: App[] = [
     tags: ['Automations', 'Free & open'],
     url: 'https://harborhelpdesk.dev',
     featured_pill: 'IN PROGRESS',
-    brand_pill: 'MCP Support',
+    // MCP, said plainly: AI tools such as Claude or ChatGPT can connect to it
+    brand_pill: 'Works with AI assistants',
     // blue-400, sky-300, blue-700, cyan-400, indigo-400 on blue-950
     lava: ['#51a2ff', '#74d4ff', '#1447e6', '#00d3f2', '#7c86ff'],
     background: '#162456',
