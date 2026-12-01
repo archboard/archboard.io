@@ -39,7 +39,13 @@ const starterPrompt =
           <em class="font-display text-2xl text-white">You can build it,</em>{' '}
           with or without AI. We review every change before it ships.
         </p>
-        <a href={href(links.newIssue)} class="btn-primary">Tell us your idea</a>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap gap-3">
+            <a href={href(links.newIssue)} class="btn-primary">Post it on GitHub</a>
+            <a href={`mailto:${links.email}?subject=${encodeURIComponent('An idea')}`} class="btn-primary">Email it to us</a>
+          </div>
+          <p class="text-sm text-gray-400">No GitHub account? Email works just as well.</p>
+        </div>
       </div>
     </div>
 
