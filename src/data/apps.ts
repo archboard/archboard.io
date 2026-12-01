@@ -69,7 +69,7 @@ export const links = {
   contributing: 'https://tidalptc.com/contributing/',
   newIssue: 'https://github.com/archboard/tidal-ptc/issues/new',
   selfHosting: 'https://tidalptc.com/installation/docker/',
-  quote: 'https://billing.archboard.io',
+  signup: 'https://billing.archboard.io',
   billing: 'https://billing.archboard.io/login',
   email: 'support@archboard.io',
 }

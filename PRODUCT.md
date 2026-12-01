@@ -57,7 +57,8 @@ The apps are free and open source, and nothing is held back. Archboard earns mon
 - Public GitHub repos at github.com/archboard. tidal-ptc had 6 stars as of 2026-12-01.
 - The Tidal PTC live demo at demo.tidalptc.app.
 - Published hosting prices in `src/data/apps.ts`.
-- **None yet:** customer schools, testimonials, quotes, usage numbers, or compliance certifications (FERPA, SOC 2 and so on). Never invent or suggest any of these.
+- Real schools use Tidal PTC (Grant confirmed 2026-12-01), so "Used in real schools." is true. No school names are cleared for public use yet.
+- **None yet:** named customer schools, testimonials, quotes, usage numbers, or compliance certifications (FERPA, SOC 2 and so on). Never invent or suggest any of these.
 
 ## Product Principles
 
