@@ -23,6 +23,8 @@ const { colors, speed = 0.5, class: className, as: Tag = 'div' } = Astro.props
   const MAX_BLOBS = 12
   // Blobs are soft, so half the device resolution is invisible and quarters the GPU work.
   const RENDER_SCALE = 0.5
+  // Past this width:height, blobs scale with width instead of height, so short wide panels show a few big blobs, not a row of dots.
+  const MAX_ASPECT = 1.8
 
   const vertexShader = `
 attribute vec2 position;
@@ -41,8 +43,9 @@ uniform vec3 pointer;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
 void main() {
-  float aspect = resolution.x / resolution.y;
-  vec2 p = (gl_FragCoord.xy - 0.5 * resolution) / resolution.y;
+  float unit = max(resolution.y, resolution.x / ${MAX_ASPECT.toFixed(2)});
+  float aspect = resolution.x / unit;
+  vec2 p = (gl_FragCoord.xy - 0.5 * resolution) / unit;
   p += 0.06 * vec2(sin(p.y * 3.0 + time * 0.5), sin(p.x * 3.0 - time * 0.4));
 
   float field = 0.0;
@@ -155,8 +158,9 @@ void main() {
 
     root.addEventListener('pointermove', (event) => {
       const rect = root.getBoundingClientRect()
-      pointer.targetX = (event.clientX - rect.left - rect.width / 2) / rect.height
-      pointer.targetY = -(event.clientY - rect.top - rect.height / 2) / rect.height
+      const unit = Math.max(rect.height, rect.width / MAX_ASPECT)
+      pointer.targetX = (event.clientX - rect.left - rect.width / 2) / unit
+      pointer.targetY = -(event.clientY - rect.top - rect.height / 2) / unit
       pointer.target = 1
     })
     root.addEventListener('pointerleave', () => (pointer.target = 0))

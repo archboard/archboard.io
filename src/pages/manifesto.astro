@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import Container from '../components/Container.astro'
+import LavaPanel from '../components/LavaPanel.astro'
+
+// One Markdown file per section. The number prefix sets the order and is dropped from the anchor id.
+const files = import.meta.glob<{ frontmatter: { title: string }; Content: any }>('../content/manifesto/*.md', { eager: true })
+const parts = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, file]) => ({ id: path.split('/').pop()!.replace(/^\d+-|\.md$/g, ''), ...file }))
+---
+
+<Base title="Archboard's Manifesto" description="The story behind Archboard and where the founder envisions it going.">
+  <Header />
+  <main class="pb-20">
+    <section aria-labelledby="page-title" class="px-4">
+      <LavaPanel colors={['#ff2056', '#ffb900', '#ffb900', '#155dfc', '#8e51ff']} class="rounded-4xl bg-primary-500">
+        <Container class="flex flex-col gap-10 pt-29 pb-[clamp(32px,5vw,64px)] text-black">
+          <h1 id="page-title" class="max-w-[14ch] font-display text-[clamp(48px,8vw,128px)] leading-[0.9] font-normal tracking-[-0.025em]">
+            My Vision for Archboard
+          </h1>
+          <p class="max-w-130 text-xl/normal font-medium">Grant's why and how of Archboard.</p>
+        </Container>
+      </LavaPanel>
+    </section>
+
+    <Container class="flex flex-col gap-20 pt-24">
+      {
+        parts.map((part, i) => (
+          <section aria-labelledby={part.id} class="flex flex-col gap-6 max-w-170">
+            <span class="eyebrow">{String(i + 1).padStart(2, '0')}</span>
+            <h2 id={part.id} class="headline text-[clamp(36px,5vw,64px)]">{part.frontmatter.title}</h2>
+            <div class="flex flex-col gap-6 text-lg/relaxed text-gray-300 [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4 [&_li]:mt-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-6">
+              <part.Content />
+            </div>
+          </section>
+        ))
+      }
+    </Container>
+  </main>
+  <Footer />
+</Base>
