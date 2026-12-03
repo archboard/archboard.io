@@ -37,4 +37,3 @@ Or connect the repo to Cloudflare Pages/Workers Builds with build command `npm r
 
 Copy in `[brackets]` is placeholder text. Links set to `[SOMETHING]` in `src/data/apps.ts` render as `#` until filled in:
 the Harbor Help Desk URL.
-The founder photo goes in `public/` (see the comment in `Founder.astro`).
