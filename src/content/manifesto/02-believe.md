@@ -10,3 +10,4 @@ My approach to building Archboard comes down to a handful of commitments.
 - You can try every app before talking to anyone.
 - You should be able to get apps installed and running in under 10 minutes. The weeks between signing and actually using the software are broken.
 - Prices are published. No "contact sales," no quotes that change depending on who's asking.
+- Anyone is welcome to contribute.
