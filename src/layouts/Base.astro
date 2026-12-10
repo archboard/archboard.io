@@ -1,6 +1,11 @@
 ---
 import '../styles/global.css'
 import { links } from '../data/apps'
+// Preloaded so the hero's fonts arrive with the CSS instead of after it; swapping in late reflowed the headline (CLS)
+import serif from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url'
+import serifItalic from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2?url'
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import mono from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url'
 
 interface Props {
   title?: string
@@ -44,6 +49,7 @@ const schema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {[serif, serifItalic, inter, mono].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

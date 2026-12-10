@@ -34,8 +34,8 @@ import { apps, links, href } from '../data/apps'
               {app.tags.map((tag) => <span class="rounded-full border border-gray-700 px-2.5 py-1">{tag}</span>)}
             </div>
             <div class="mt-2 flex flex-wrap gap-x-6" style={`color:${app.accent}`}>
-              {app.demo && <a href={app.demo} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-inherit no-underline hover:underline">Try the demo</a>}
-              <a href={href(app.url)} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-inherit no-underline hover:underline">Learn more</a>
+              {app.demo && <a href={app.demo} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-inherit no-underline hover:underline">Try the demo<span class="sr-only"> of {app.name}</span></a>}
+              <a href={href(app.url)} class="inline-flex min-h-11 items-center text-[15px] font-semibold text-inherit no-underline hover:underline">Learn more<span class="sr-only"> about {app.name}</span></a>
             </div>
           </div>
         </article>
