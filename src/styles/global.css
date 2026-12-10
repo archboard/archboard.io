@@ -8,6 +8,7 @@
   System fonts scaled to DM Serif Display's width and height, so the hero headline doesn't reflow (CLS)
   when the real font swaps in. Georgia covers Mac and Windows; Times and its Linux twin Liberation Serif cover the rest.
   Values measured from the font files' metrics tables; re-measure if the display font changes.
+  Display headline widths use em, not ch: ch follows the fallback's wider 0 and rewraps the line. 1ch of DM Serif = 0.502em.
 */
 @font-face {
   font-family: 'DM Serif Georgia';
