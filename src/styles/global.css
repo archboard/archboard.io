@@ -5,12 +5,52 @@
 @import '@fontsource/jetbrains-mono/500.css';
 
 /*
+  System fonts scaled to DM Serif Display's width and height, so the hero headline doesn't reflow (CLS)
+  when the real font swaps in. Georgia covers Mac and Windows; Times and its Linux twin Liberation Serif cover the rest.
+  Values measured from the font files' metrics tables; re-measure if the display font changes.
+*/
+@font-face {
+  font-family: 'DM Serif Georgia';
+  src: local('Georgia');
+  size-adjust: 98.94%;
+  ascent-override: 104.71%;
+  descent-override: 33.86%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Serif Georgia';
+  font-style: italic;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 94.43%;
+  ascent-override: 109.71%;
+  descent-override: 35.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Serif Times';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('LiberationSerif');
+  size-adjust: 108.1%;
+  ascent-override: 95.84%;
+  descent-override: 30.99%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Serif Times';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('LiberationSerif-Italic');
+  size-adjust: 103.17%;
+  ascent-override: 100.42%;
+  descent-override: 32.47%;
+  line-gap-override: 0%;
+}
+
+/*
   Matches archboard-billing: black only, zinc grays, orange is the action color (black text on it),
   amber → orange → rose is for brand moments. DM Serif Display for big headlines only.
 */
 @theme {
   --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'DM Serif Display', ui-serif, Georgia, serif;
+  --font-display: 'DM Serif Display', 'DM Serif Georgia', 'DM Serif Times', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --color-primary-50: var(--color-orange-50);
